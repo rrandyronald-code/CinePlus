@@ -32,10 +32,10 @@ El sitio está diseñado para visualizarse correctamente en computadoras y celul
 
 ## Autores
 Proyecto desarrollado por el equipo de CinePlus.
--Lixiniel Alvarez Laureano
--Luis Callisaya Catorceno
--Ronald Rojas Acosta
--Abner Flores Chiri
+- Lixiniel Alvarez Laureano
+- Luis Callisaya Catorceno
+- Ronald Rojas Acosta
+- Abner Flores Chiri
 
 ## Estado del proyecto
 En desarrollo.
