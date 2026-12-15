@@ -1,6 +1,7 @@
 # 🎬 CinePlus
 Proyecto Integrador de Programación Web I - CinePlus
-
+Sitio publicado (GitHub Pages): https://rrandyronald-code.github.io/CinePlus/
+Repositorio en GitHub: https://github.com/rrandyronald-code/CinePlus
 ## Descripción del proyecto
 CinePlus es una página web diseñada para explorar diferentes géneros cinematográficos, descubrir películas y ofrecer una experiencia sencilla e intuitiva a los usuarios.
 
