@@ -1,193 +1,138 @@
-/* =========================================================
-   CinePlus - main.js
-   T04: Buscador / filtro de géneros
-   T05: Validación del formulario de inicio de sesión
-   ========================================================= */
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePlus</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
 
-document.addEventListener("DOMContentLoaded", function () {
-    iniciarBuscador();
-    iniciarLogin();
-});
+    <header>
+        <h1>CinePlus</h1>
 
-/* ---------------------------------------------------------
-   T04 - FUNCIONALIDAD 1: BUSCADOR DE GÉNEROS
-   Evento: "input" sobre el campo #buscar-genero.
-   Resultado: oculta/muestra las tarjetas .genero, actualiza
-   el contador y muestra un mensaje si no hay coincidencias.
-   --------------------------------------------------------- */
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#peliculas">Películas</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#modal-login" id="btn-login" class="btn-login">Iniciar sesión</a>
+        </nav>
+    </header>
 
-// Quita tildes y mayúsculas: "Acción" y "accion" se consideran iguales
-function normalizar(texto) {
-    return texto
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
-}
+    <section id="inicio" class="banner">
+        <div class="banner-contenido">
+            <span class="etiqueta">CATÁLOGO DIGITAL</span>
+            <h2>Tu cine en cualquier pantalla</h2>
+            <p>Explora géneros cinematográficos, filtra al instante y disfruta de una interfaz adaptable a escritorio y móvil.</p>
+            <a href="#peliculas" class="btn">Explorar géneros</a>
+        </div>
+    </section>
 
-function iniciarBuscador() {
-    var campo = document.getElementById("buscar-genero");
-    var botonLimpiar = document.getElementById("limpiar-busqueda");
+    <section id="peliculas" class="seccion generos">
+        <h2>Películas por género</h2>
+        <p class="descripcion">Busca por nombre o temática para filtrar las categorías disponibles.</p>
 
-    if (!campo) return;
+        <div class="buscador">
+            <label for="buscar-genero" class="solo-lectores">Buscar género</label>
+            <span class="buscador-icono" aria-hidden="true">🔍</span>
+            <input
+                type="text"
+                id="buscar-genero"
+                placeholder="Buscar género (ej. Acción, Terror, Ciencia...)"
+                autocomplete="off"
+            >
+            <button type="button" id="limpiar-busqueda" class="buscador-limpiar" aria-label="Limpiar búsqueda" hidden>✕</button>
+        </div>
 
-    campo.addEventListener("input", filtrarGeneros);
+        <p id="resultado-busqueda" class="resultado-busqueda" aria-live="polite"></p>
 
-    botonLimpiar.addEventListener("click", function () {
-        campo.value = "";
-        filtrarGeneros();
-        campo.focus();
-    });
-}
+        <div class="contenedor-generos">
+            <a href="#contacto" class="genero g-accion">
+                <span class="icono" aria-hidden="true">🔥</span>
+                <h3>Acción</h3>
+                <p>Adrenalina, persecuciones, artes marciales y misiones de alto riesgo.</p>
+                <span class="ver">Ver más →</span>
+            </a>
 
-function filtrarGeneros() {
-    var campo = document.getElementById("buscar-genero");
-    var botonLimpiar = document.getElementById("limpiar-busqueda");
-    var contador = document.getElementById("resultado-busqueda");
-    var sinResultados = document.getElementById("sin-resultados");
-    var tarjetas = document.querySelectorAll(".genero");
+            <a href="#contacto" class="genero g-comedia">
+                <span class="icono" aria-hidden="true">😂</span>
+                <h3>Comedia</h3>
+                <p>Historias ligeras, enredos y humor para pasar un buen rato.</p>
+                <span class="ver">Ver más →</span>
+            </a>
 
-    var termino = normalizar(campo.value);
-    var visibles = 0;
+            <a href="#contacto" class="genero g-terror">
+                <span class="icono" aria-hidden="true">👻</span>
+                <h3>Terror</h3>
+                <p>Suspenso psicológico, misterio sobrenatural y tensión constante.</p>
+                <span class="ver">Ver más →</span>
+            </a>
 
-    tarjetas.forEach(function (tarjeta) {
-        var titulo = tarjeta.querySelector("h3").textContent;
-        var descripcion = tarjeta.querySelector("p").textContent;
-        var texto = normalizar(titulo + " " + descripcion);
+            <a href="#contacto" class="genero g-ciencia">
+                <span class="icono" aria-hidden="true">🚀</span>
+                <h3>Ciencia Ficción</h3>
+                <p>Futuros alternativos, viajes espaciales, tecnología y universos paralelos.</p>
+                <span class="ver">Ver más →</span>
+            </a>
 
-        if (texto.includes(termino)) {
-            tarjeta.classList.remove("oculto");
-            visibles++;
-        } else {
-            tarjeta.classList.add("oculto");
-        }
-    });
+            <a href="#contacto" class="genero g-romance">
+                <span class="icono" aria-hidden="true">💖</span>
+                <h3>Romance</h3>
+                <p>Relatos emotivos sobre encuentros, vínculos y segundas oportunidades.</p>
+                <span class="ver">Ver más →</span>
+            </a>
 
-    // Botón ✕ solo si hay texto escrito
-    botonLimpiar.hidden = campo.value === "";
+            <a href="#contacto" class="genero g-aventura">
+                <span class="icono" aria-hidden="true">🧭</span>
+                <h3>Aventura</h3>
+                <p>Exploración de territorios desconocidos, viajes y grandes desafíos.</p>
+                <span class="ver">Ver más →</span>
+            </a>
+        </div>
 
-    // Contador de resultados
-    if (termino === "") {
-        contador.textContent = "";
-    } else {
-        contador.textContent = "Mostrando " + visibles + " de " + tarjetas.length + " géneros";
-    }
+        <p id="sin-resultados" class="sin-resultados" hidden></p>
+    </section>
 
-    // Mensaje cuando no hay coincidencias
-    if (visibles === 0) {
-        sinResultados.textContent = "😕 No encontramos ningún género con \"" + campo.value.trim() + "\". Prueba con otra palabra.";
-        sinResultados.hidden = false;
-    } else {
-        sinResultados.hidden = true;
-    }
-}
+    <section id="contacto" class="seccion contacto">
+        <h2>Contacto</h2>
+        <p>¿Tienes sugerencias de películas o consultas sobre el proyecto?</p>
+        <a href="#modal-login" class="btn">Iniciar sesión</a>
+        <p class="correo">Correo: cineplus@gmail.com</p>
+    </section>
 
-/* ---------------------------------------------------------
-   T05 - FUNCIONALIDAD 2: VALIDACIÓN DEL INICIO DE SESIÓN
-   Evento: "submit" del formulario #form-login.
-   Lee el correo y la contraseña, los valida y muestra
-   mensajes de error o de bienvenida.
-   --------------------------------------------------------- */
+    <footer>
+        <h2>CinePlus</h2>
+        <p>Proyecto Integrador — Desarrollo Web I</p>
+        <p>Integrante: Randy Ronald Rojas Acosta</p>
+        <p class="copyright">CinePlus · Publicado con GitHub Pages</p>
+    </footer>
 
-var PATRON_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    <div id="modal-login" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-login">
+        <a href="#inicio" class="modal-fondo" aria-label="Cerrar ventana"></a>
+        <div class="modal-caja">
+            <a href="#inicio" class="modal-cerrar" aria-label="Cerrar">✕</a>
+            <h2 id="titulo-login">Iniciar sesión</h2>
+            <p>Ingresa tus datos de prueba para continuar.</p>
 
-function iniciarLogin() {
-    var formulario = document.getElementById("form-login");
-    if (!formulario) return;
+            <form id="form-login" novalidate>
+                <label for="correo-login">Correo electrónico</label>
+                <input type="email" id="correo-login" placeholder="ejemplo@correo.com">
+                <p id="error-correo" class="error"></p>
 
-    formulario.addEventListener("submit", validarLogin);
+                <label for="clave-login">Contraseña</label>
+                <input type="password" id="clave-login" placeholder="Mínimo 6 caracteres y 1 número">
+                <p id="error-clave" class="error"></p>
 
-    // Al escribir, se quita el error del campo
-    document.getElementById("correo-login").addEventListener("input", function () {
-        limpiarError("correo-login", "error-correo");
-    });
-    document.getElementById("clave-login").addEventListener("input", function () {
-        limpiarError("clave-login", "error-clave");
-    });
-}
+                <button type="submit" class="btn">Entrar</button>
+                <p id="mensaje-login" class="mensaje-login" aria-live="polite"></p>
+            </form>
 
-function mostrarError(idCampo, idError, mensaje) {
-    document.getElementById(idError).textContent = mensaje;
-    var campo = document.getElementById(idCampo);
-    campo.classList.add("invalido");
-    campo.classList.remove("valido");
-}
+            <p class="modal-pie">
+                ¿Volver al catálogo? <a href="#peliculas">Ver géneros</a>
+            </p>
+        </div>
+    </div>
 
-function limpiarError(idCampo, idError) {
-    document.getElementById(idError).textContent = "";
-    document.getElementById(idCampo).classList.remove("invalido");
-    document.getElementById("mensaje-login").className = "mensaje-login";
-    document.getElementById("mensaje-login").textContent = "";
-}
-
-function marcarValido(idCampo, idError) {
-    document.getElementById(idError).textContent = "";
-    var campo = document.getElementById(idCampo);
-    campo.classList.remove("invalido");
-    campo.classList.add("valido");
-}
-
-function validarLogin(evento) {
-    evento.preventDefault(); // evita que la página se recargue
-
-    var correo = document.getElementById("correo-login").value.trim();
-    var clave = document.getElementById("clave-login").value;
-    var mensaje = document.getElementById("mensaje-login");
-    var caja = document.querySelector(".modal-caja");
-    var formularioValido = true;
-
-    // Validación del correo
-    if (correo === "") {
-        mostrarError("correo-login", "error-correo", "Escribe tu correo electrónico.");
-        formularioValido = false;
-    } else if (!PATRON_CORREO.test(correo)) {
-        mostrarError("correo-login", "error-correo", "El correo no es válido. Ejemplo: nombre@gmail.com");
-        formularioValido = false;
-    } else {
-        marcarValido("correo-login", "error-correo");
-    }
-
-    // Validación de la contraseña
-    if (clave === "") {
-        mostrarError("clave-login", "error-clave", "Escribe tu contraseña.");
-        formularioValido = false;
-    } else if (clave.length < 6) {
-        mostrarError("clave-login", "error-clave", "La contraseña debe tener al menos 6 caracteres.");
-        formularioValido = false;
-    } else if (!/\d/.test(clave)) {
-        mostrarError("clave-login", "error-clave", "La contraseña debe incluir al menos un número.");
-        formularioValido = false;
-    } else {
-        marcarValido("clave-login", "error-clave");
-    }
-
-    // Datos incorrectos: se advierte y se detiene la operación
-    if (!formularioValido) {
-        mensaje.className = "mensaje-login error-msg";
-        mensaje.textContent = "❌ Revisa los datos marcados e inténtalo de nuevo.";
-        caja.classList.remove("sacudir");
-        void caja.offsetWidth; // reinicia la animación
-        caja.classList.add("sacudir");
-        return;
-    }
-
-    // Datos correctos: se muestra el resultado
-    var nombre = correo.split("@")[0];
-    mensaje.className = "mensaje-login exito-msg";
-    mensaje.textContent = "✅ ¡Bienvenido, " + nombre + "! Sesión iniciada correctamente.";
-
-    var botonNav = document.getElementById("btn-login");
-    botonNav.textContent = "👤 " + nombre;
-    botonNav.classList.add("con-sesion");
-
-    // Cierra la ventana después de 2 segundos
-    setTimeout(function () {
-        window.location.hash = "#inicio";
-        document.getElementById("form-login").reset();
-        document.getElementById("correo-login").classList.remove("valido");
-        document.getElementById("clave-login").classList.remove("valido");
-        mensaje.className = "mensaje-login";
-        mensaje.textContent = "";
-    }, 2000);
-}
-
+    <script src="main.js"></script>
+</body>
+</html>
